@@ -11,22 +11,8 @@
 		AA0000010000000000000002 /* WebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000020000000000000002 /* WebViewController.swift */; };
 		AA0000010000000000000003 /* TunnelBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000020000000000000005 /* TunnelBridge.swift */; };
 		AA0000010000000000000004 /* Frpios.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000020000000000000006 /* Frpios.xcframework */; };
-		AA0000010000000000000005 /* Frpios.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000020000000000000006 /* Frpios.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
-/* Begin PBXCopyFilesBuildPhase section */
-		AA0000060000000000000003 /* Embed Frameworks */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 10;
-			files = (
-				AA0000010000000000000005 /* Frpios.xcframework in Embed Frameworks */,
-			);
-			name = "Embed Frameworks";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXCopyFilesBuildPhase section */
 /* Begin PBXFileReference section */
 		AA0000020000000000000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		AA0000020000000000000002 /* WebViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewController.swift; sourceTree = "<group>"; };
@@ -53,7 +39,6 @@
 			children = (
 				AA0000040000000000000002 /* Sources */,
 				AA0000020000000000000004 /* Info.plist */,
-				AA0000020000000000000006 /* Frpios.xcframework */,
 				AA0000040000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -86,7 +71,6 @@
 				AA0000060000000000000001 /* Sources */,
 				AA0000030000000000000001 /* Frameworks */,
 				AA0000060000000000000002 /* Resources */,
-				AA0000060000000000000003 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -259,7 +243,6 @@
 	};
 	rootObject = AA0000080000000000000001 /* Project object */;
 }
-
 
 
 
