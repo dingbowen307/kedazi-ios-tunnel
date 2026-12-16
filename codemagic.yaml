@@ -7,7 +7,7 @@ workflows:
     environment:
       xcode: 16.4
       vars:
-        GO_VERSION: "1.26.11"
+        GO_VERSION: "1.26.12"
     scripts:
       - name: Install Go
         script: |
