@@ -1,0 +1,70 @@
+# Codemagic: 课搭子 iOS（内置 frpc 隧道）未签名 IPA
+workflows:
+  kedazi-ios-tunnel:
+    name: Kedazi iOS Tunnel IPA
+    max_build_duration: 90
+    instance_type: mac_mini_m2
+    environment:
+      xcode: 16.4
+      vars:
+        GO_VERSION: "1.26.11"
+    scripts:
+      - name: Install Go
+        script: |
+          set -e
+          if ! command -v go >/dev/null 2>&1; then
+            echo "downloading go $GO_VERSION ..."
+            curl -sL -o /tmp/go.pkg "https://go.dev/dl/go${GO_VERSION}.darwin-arm64.pkg"
+            sudo installer -pkg /tmp/go.pkg -target /
+          fi
+          export PATH="/usr/local/go/bin:$PATH"
+          go version
+          echo "PATH=$PATH" >> ~/.bashrc
+
+      - name: Install gomobile
+        script: |
+          set -e
+          export PATH="/usr/local/go/bin:$PATH"
+          export PATH="$(go env GOPATH)/bin:$PATH"
+          go install golang.org/x/mobile/cmd/gomobile@latest
+          go install golang.org/x/mobile/cmd/gobind@latest
+          gomobile init
+          gomobile version || true
+
+      - name: Build Frpios.xcframework
+        script: |
+          set -e
+          export PATH="/usr/local/go/bin:$PATH"
+          export PATH="$(go env GOPATH)/bin:$PATH"
+          mkdir -p Frameworks
+          cd frpios
+          go get golang.org/x/mobile/cmd/gobind@latest
+          gomobile bind -target=ios,iossimulator -iosversion=13.0 \
+            -o ../Frameworks/Frpios.xcframework .
+          ls -la ../Frameworks
+
+      - name: Archive (unsigned)
+        script: |
+          set -e
+          xcodebuild -project App.xcodeproj -scheme App \
+            -configuration Release -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            -archivePath build/App.xcarchive clean archive
+
+      - name: Package IPA
+        script: |
+          set -e
+          mkdir -p build/ipa/Payload
+          cp -R build/App.xcarchive/Products/Applications/*.app build/ipa/Payload/
+          APP=$(ls -d build/ipa/Payload/*.app | head -1)
+          echo "APP=$APP"
+          find "$APP/Frameworks" -maxdepth 1 -name "*.framework" -print0 2>/dev/null | \
+            xargs -0 -r -I{} codesign --force --sign - --timestamp=none {} || true
+          codesign --force --sign - --timestamp=none "$APP" || true
+          codesign --verify --deep --strict --verbose=2 "$APP" || true
+          cd build/ipa
+          zip -qry ../kedazi-mobile-unsigned.ipa Payload
+          ls -lh ../kedazi-mobile-unsigned.ipa
+    artifacts:
+      - build/kedazi-mobile-unsigned.ipa
+      - build/App.xcarchive
