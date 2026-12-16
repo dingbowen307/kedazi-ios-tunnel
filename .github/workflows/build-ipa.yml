@@ -1,0 +1,65 @@
+name: Build Kedazi iOS IPA (in-process frpc)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22.10'
+          cache: false
+
+      - name: Install gomobile
+        run: |
+          go install golang.org/x/mobile/cmd/gomobile@v0.0.0-20240506185415-9bf2ced13842
+          go install golang.org/x/mobile/cmd/gobind@v0.0.0-20240506185415-9bf2ced13842
+          echo "$(go env GOPATH)/bin" >> $GITHUB_PATH
+          export PATH="$(go env GOPATH)/bin:$PATH"
+          gomobile init
+          gomobile version || true
+
+      - name: Build Frpios.xcframework
+        run: |
+          export PATH="$(go env GOPATH)/bin:$PATH"
+          mkdir -p Frameworks
+          cd frpios
+          gomobile bind -target=ios,iossimulator -iosversion=13.0 \
+            -o ../Frameworks/Frpios.xcframework .
+          ls -la ../Frameworks
+
+      - name: Archive (unsigned)
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App \
+            -configuration Release -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            -archivePath build/App.xcarchive clean archive
+
+      - name: Package IPA
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -R build/App.xcarchive/Products/Applications/*.app build/ipa/Payload/
+          APP=$(ls -d build/ipa/Payload/*.app | head -1)
+          echo "APP=$APP"
+          find "$APP/Frameworks" -maxdepth 1 -name "*.framework" -print0 2>/dev/null | \
+            xargs -0 -r -I{} codesign --force --sign - --timestamp=none {} || true
+          codesign --force --sign - --timestamp=none "$APP" || true
+          codesign --verify --deep --strict --verbose=2 "$APP" || true
+          cd build/ipa
+          zip -qry ../kedazi-mobile-unsigned.ipa Payload
+          ls -lh ../kedazi-mobile-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kedazi-mobile-unsigned-ipa
+          path: build/kedazi-mobile-unsigned.ipa
+          retention-days: 90
