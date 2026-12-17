@@ -50,6 +50,8 @@ final class TunnelBridge: NSObject, WKScriptMessageHandler {
             let err = FrpiosStart(serverAddr, serverPort, token, remotePort)
             if err.isEmpty {
                 beginBackgroundTask()
+                // 音频后台模式保活：退到后台后 frpc 不再被系统挂起。
+                _ = AudioKeepAlive.shared.start()
                 resolve(callbackId, ["started": true, "remotePort": remotePort])
             } else {
                 resolve(callbackId, ["started": false, "error": err])
@@ -57,6 +59,7 @@ final class TunnelBridge: NSObject, WKScriptMessageHandler {
 
         case "stopTunnel":
             defaults.set(false, forKey: Keys.desired)
+            AudioKeepAlive.shared.stop()
             FrpiosStop()
             resolve(callbackId, ["stopped": true])
 
@@ -84,6 +87,7 @@ final class TunnelBridge: NSObject, WKScriptMessageHandler {
         let err = FrpiosStart(serverAddr, defaults.integer(forKey: Keys.serverPort), token, remotePort)
         if err.isEmpty {
             beginBackgroundTask()
+            _ = AudioKeepAlive.shared.start()
         }
     }
 

@@ -31,9 +31,23 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
 
         let webView = WKWebView(frame: .zero, configuration: config)
         webView.navigationDelegate = self
+        // 铺满整屏：不做安全区自动内缩，避免上下留黑边。
+        webView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        webView.scrollView.contentInsetAdjustmentBehavior = .never
+        webView.scrollView.automaticallyAdjustsScrollIndicatorInsets = false
+        if #available(iOS 11.0, *) {
+            webView.scrollView.contentInset = .zero
+            webView.scrollView.scrollIndicatorInsets = .zero
+        }
         self.webView = webView
         tunnelBridge.webView = webView
         self.view = webView
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        // 兼容模式（缺启动屏）时系统会以缩小尺寸布局，这里强制贴合容器。
+        webView.frame = view.bounds
     }
 
     override func viewDidLoad() {

@@ -11,6 +11,8 @@
 		AA0000010000000000000002 /* WebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000020000000000000002 /* WebViewController.swift */; };
 		AA0000010000000000000003 /* TunnelBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000020000000000000005 /* TunnelBridge.swift */; };
 		AA0000010000000000000004 /* Frpios.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0000020000000000000006 /* Frpios.xcframework */; };
+		AA0000010000000000000006 /* AudioKeepAlive.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000020000000000000007 /* AudioKeepAlive.swift */; };
+		AA0000010000000000000007 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA0000020000000000000008 /* LaunchScreen.storyboard */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -20,6 +22,8 @@
 		AA0000020000000000000004 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		AA0000020000000000000005 /* TunnelBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelBridge.swift; sourceTree = "<group>"; };
 		AA0000020000000000000006 /* Frpios.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = Frpios.xcframework; path = "Frameworks/Frpios.xcframework"; sourceTree = "<group>"; };
+		AA0000020000000000000007 /* AudioKeepAlive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioKeepAlive.swift; sourceTree = "<group>"; };
+		AA0000020000000000000008 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -39,6 +43,8 @@
 			children = (
 				AA0000040000000000000002 /* Sources */,
 				AA0000020000000000000004 /* Info.plist */,
+				AA0000020000000000000008 /* LaunchScreen.storyboard */,
+				AA0000020000000000000006 /* Frpios.xcframework */,
 				AA0000040000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -49,6 +55,7 @@
 				AA0000020000000000000001 /* AppDelegate.swift */,
 				AA0000020000000000000002 /* WebViewController.swift */,
 				AA0000020000000000000005 /* TunnelBridge.swift */,
+				AA0000020000000000000007 /* AudioKeepAlive.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -120,6 +127,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA0000010000000000000007 /* LaunchScreen.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -133,6 +141,7 @@
 				AA0000010000000000000001 /* AppDelegate.swift in Sources */,
 				AA0000010000000000000002 /* WebViewController.swift in Sources */,
 				AA0000010000000000000003 /* TunnelBridge.swift in Sources */,
+				AA0000010000000000000006 /* AudioKeepAlive.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -251,7 +260,3 @@
 	};
 	rootObject = AA0000080000000000000001 /* Project object */;
 }
-
-
-
-
